@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> QR code </title>
+</head>
+<body>
+    <div class="main">
+        <div class="title">
+            <h1>Welcome to our QRCode generator</h1>
+            <h2>Insert a link below to generate QR code</h2>
+        </div>
+        <form action="/" method="POST">
+            <input type="text" name="link">
+            <button type="submit"> Generate QR </button>
+        </form>
+
+        <div class="generated">
+            <img src="{{data}}" alt="">
+            <p> Here is the QR code generated for you...</p>
+        </div>
+    </div>
+</body>
+</html>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    html,body{
+        height: 100%;
+        width: 100%;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;                                                    
+        background-size: cover;
+    }
+    .main{
+        border: 2px solid gray;
+        border-radius: 50px;
+        margin-top: 20px;
+        background: transparent;
+        backdrop-filter: blur(500px);
+        border: 2px solid black;
+    }
+
+    .title{
+        padding: 6px;
+        display: flex;
+        flex-direction: column;
+        gap:2px;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+    .title h1{
+        font-size: 60px;
+        font-weight: 500;
+        font-family: "Righteous", sans-serif;
+        letter-spacing: -2px;
+        padding: 90px;
+        color: black;
+    }
+    .title h2{
+        font-family: "Krona One", sans-serif;
+        font-size: 20px;
+        padding: -5px;
+        color: rgb(106, 0, 255);
+    }
+    
+    .generated p{
+        font-size: 20px;
+        padding: 50px;
+        font-style: italic;
+    }
+
+    form{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+    }
+    form input{
+        height: 40px;
+        font-size: 15px;
+        padding: 3px 2px;
+        width: 40%;
+        background-color: white;
+        color: black;
+        border-radius: 25px;
+    }
+    
+    form button {
+        height: 40px;
+        font-size: 20px;
+        background-color: blanchedalmond;
+        color: black;
+        padding: 5px 15px;
+        cursor: pointer;
+        border-radius: 25px;
+    }
+    .generated{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: rgb(221, 150, 19);
+    }
+
+     input{ 
+        border-radius: 10px;
+     } 
+</style>
